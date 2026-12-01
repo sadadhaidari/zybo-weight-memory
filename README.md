@@ -10,9 +10,20 @@ We first packed weights in Python and restored them in C++ on the PC. Then we bu
 
 ## Follow one group
 
-1. **Write.** For group 64, exponents 121 and 120 became 12 and 11. Together their codes formed the byte `BC`. [Write path](screenshots/write-path.png) · [Encoder](screenshots/encoder.png)
-2. **Store.** The group’s 32 weights needed 48 data bytes plus a four-byte lookup entry, down from 64 ordinary bytes. Its data occupied four-byte words 768 through 779. [RAM circuit](screenshots/ram.png) · [Board addresses](screenshots/ram-addresses.png)
-3. **Read.** The decoder took the right half of `BC`, added 109 to 12 and restored exponent 121. All 64 original bytes came back. [Read path](screenshots/read-path.png) · [Decoder](screenshots/decoder.png) · [Matching readback fingerprints](screenshots/readback.png)
+**1. Python makes one byte.** Count weight positions from zero. In group 64, weight 4 has exponent 121, so its code is `121 - 109 = 12` (hex `C`). Weight 20 gives `120 - 109 = 11` (hex `B`). For `j = 4`, the encoder puts 11 in the high four bits and 12 in the low four. The result is `12 | (11 << 4) = 188`, written `0xBC` in hexadecimal. [Original Python source](https://github.com/sadadhaidari/computer-architecture-bf16-compression/blob/c98dbcea1ebec964ee12b9eeebb302346533dff4/exponent_codec.py#L33-L34)
+
+```python
+out[pos + 32 + j] = codes[j] | (codes[j + 16] << 4)
+```
+
+**2. C++ reads it on the PC.** The loader copies the packed archive bytes into PC RAM. When the model asks for a row, `p` points to the current group. The first 32 bytes hold signs and fractions. C++ loads the next 16 code bytes starting at `p + 32`. The fifth byte in that load (lane 4) is `p[36]`, our `0xBC`. These are offsets from the start of this group.
+
+| C++ operation on lane 4 | Result |
+| --- | --- |
+| Keep the low four bits: `0xBC & 15` | `12 + 109 = 121` for weight 4 |
+| Shift right four bits and keep the low four: `(0xBC >> 4) & 15` | `11 + 109 = 120` for weight 20 |
+
+**3. Follow the same byte in hardware.** In the board test, the group began at RAM word 768. Each word holds four bytes, so group byte 36 was the first byte of word `768 + 36 / 4 = 777`. The group used 48 data bytes plus four lookup bytes, down from 64 ordinary bytes. On read, the decoder put exponent 121 between weight 4’s saved sign (0) and fraction (92), producing `(0 << 15) | (121 << 7) | 92 = 0x3CDC`. All 64 original bytes came back. [Write path](screenshots/write-path.png) · [Encoder](screenshots/encoder.png) · [RAM circuit](screenshots/ram.png) · [Board addresses](screenshots/ram-addresses.png) · [Read path](screenshots/read-path.png) · [Decoder](screenshots/decoder.png) · [Matching readback fingerprints](screenshots/readback.png)
 
 ## What changed
 
