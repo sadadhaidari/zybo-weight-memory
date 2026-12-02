@@ -1,0 +1,13 @@
+{
+  "test_output": "PASS cases=68056 exact_encoder=1 exact_decoder=1 backpressure=1 reset_abort=1 bad_length=1 bad_base=1 burst_frames=16\nrtl/tb_bf16_codec.sv:67: $finish called at 4764180000 (1ps)\n",
+  "lut_cells": 7537,
+  "flip_flops": 1170,
+  "dsp_blocks": 0,
+  "block_rams": 0,
+  "estimated_logic_cells": null,
+  "source_sha256": "82feaab8a862676455352256d09a0d5dd8ebc4e2e74a5049f2127b9a6c06fc6b",
+  "vector_sha256": "b6e772d16c82087e1ab361c8102af092101952edbf3a8914ff2f9d3d19350315",
+  "tool_build": "20261026",
+  "scope": "RTL simulation and mapped logic only. No routed timing, board, DDR/DMA interface, FPGA power measurement or FPGA-attached inference.",
+  "testbench_sha256": "30629ce0a94b2aa69b4e9c4da476bdd8984c4eff6b5ae5b2e6c7e2814d08949e"
+}

@@ -1,0 +1,71 @@
+[
+  {
+    "prompt": "The capital of France is",
+    "original_output": " the capital of the country.\n\n",
+    "packed_output": " the capital of the country.\n\n",
+    "prompt_token_ids": [
+      504,
+      3575,
+      282,
+      4649,
+      314
+    ],
+    "generated_token_ids": [
+      260,
+      3575,
+      282,
+      260,
+      1798,
+      30,
+      198,
+      198
+    ]
+  },
+  {
+    "prompt": "12 volts / 6 ohms =",
+    "original_output": " 12.5 volts.\n",
+    "packed_output": " 12.5 volts.\n",
+    "prompt_token_ids": [
+      33,
+      34,
+      28794,
+      2272,
+      216,
+      38,
+      24368,
+      686,
+      446
+    ],
+    "generated_token_ids": [
+      216,
+      33,
+      34,
+      30,
+      37,
+      28794,
+      30,
+      198
+    ]
+  },
+  {
+    "prompt": "January, February, March, April,",
+    "original_output": " May, June,",
+    "packed_output": " May, June,",
+    "prompt_token_ids": [
+      19306,
+      28,
+      5096,
+      28,
+      3903,
+      28,
+      4124,
+      28
+    ],
+    "generated_token_ids": [
+      2405,
+      28,
+      4019,
+      28
+    ]
+  }
+]

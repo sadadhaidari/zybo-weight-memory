@@ -1,0 +1,64 @@
+{
+  "model": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "checkpoint": "model.safetensors-00001-of-00001.safetensors",
+  "checkpoint_sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+  "physical_device": "Digilent Zybo Z7-20, XC7Z020, USB/JTAG USER1",
+  "utc": "2026-12-01T20:31:55.921187+00:00",
+  "sampling": "Up to 8 equally spaced complete groups per BF16 tensor, including both ends",
+  "base_selection": "Per tensor, maximize the weight count in 15 consecutive exponent values. Smallest tied base wins.",
+  "compared_bits_per_condition": 2367488,
+  "tensors": 578,
+  "groups": 4624,
+  "weights": 147968,
+  "ordinary_bytes": 295936,
+  "directory_bytes_per_group": 4,
+  "physical_bank_payload_capacity": 4096,
+  "reuse": "Independent batches of up to 64 groups, with the payload bank reused.",
+  "modes": {
+    "packed": {
+      "payload_bytes": 222093,
+      "aligned_bytes": 222384,
+      "directory_bytes": 18496,
+      "raw_mode": 0,
+      "stored_bytes": 240880,
+      "bytes_saved_vs_ordinary": 55056,
+      "decoded_mismatched_bits": 0,
+      "source_sha256": "88ef80028c6ee504fa2c92ef655eb46a1307a614c8c1151ae0d1c068d4d1a7e6",
+      "readback_sha256": "88ef80028c6ee504fa2c92ef655eb46a1307a614c8c1151ae0d1c068d4d1a7e6",
+      "duration_seconds": 7.826,
+      "measured_write_cycles": {
+        "14": 4520,
+        "15": 100,
+        "16": 4
+      },
+      "measured_read_cycles": {
+        "27": 4520,
+        "29": 100,
+        "31": 4
+      }
+    },
+    "same_controller_raw": {
+      "payload_bytes": 295936,
+      "aligned_bytes": 295936,
+      "directory_bytes": 18496,
+      "raw_mode": 4624,
+      "stored_bytes": 314432,
+      "bytes_saved_vs_ordinary": -18496,
+      "decoded_mismatched_bits": 0,
+      "source_sha256": "88ef80028c6ee504fa2c92ef655eb46a1307a614c8c1151ae0d1c068d4d1a7e6",
+      "readback_sha256": "88ef80028c6ee504fa2c92ef655eb46a1307a614c8c1151ae0d1c068d4d1a7e6",
+      "duration_seconds": 8.391,
+      "measured_write_cycles": {
+        "18": 4624
+      },
+      "measured_read_cycles": {
+        "33": 4624
+      }
+    }
+  },
+  "project_signature": "0x6005bf16",
+  "prior_bank_restored_and_verified": true,
+  "checkpoint_bf16_tensors": 596,
+  "excluded_tensors_smaller_than_32": 18
+}

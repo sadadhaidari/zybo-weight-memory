@@ -1,0 +1,16 @@
+{
+  "vector": 1,
+  "slot": 64,
+  "start": 768,
+  "end": 779,
+  "base": 109,
+  "descriptor": "00DAC300",
+  "write_ticks": 14,
+  "read_ticks": 27,
+  "payload": "efd067625c66b5aab3d6328087bbb4228b618fbef9ef364b36e82026ab48a298ccbbbbc7bc6ac9cbbc1bbccca9ccaa9e",
+  "raw": "efbc50bc673c623adc3ce63b35bb2abcb3bc56bcb23c80bc07bbbbbcb4bba23d8bbc613c0fbcbebc79bcefb9b63ccb3c363c68b7203ca63cabbbc83ca2bb18bb",
+  "returned": "efbc50bc673c623adc3ce63b35bb2abcb3bc56bcb23c80bc07bbbbbcb4bba23d8bbc613c0fbcbebc79bcefb9b63ccb3c363c68b7203ca63cabbbc83ca2bb18bb",
+  "first_ram_word": "6267D0EF",
+  "raw_sha256": "de2e0f988573be64ea95a0fe860b8acdae9157c33c134abfab280c187acde4d4",
+  "returned_sha256": "de2e0f988573be64ea95a0fe860b8acdae9157c33c134abfab280c187acde4d4"
+}

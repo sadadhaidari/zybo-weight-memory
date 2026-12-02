@@ -1,0 +1,210 @@
+{
+  "name": "voltage",
+  "prompt": "12 volts / 6 ohms =",
+  "input_tokens": 9,
+  "input_token_ids": [
+    33,
+    34,
+    28794,
+    2272,
+    216,
+    38,
+    24368,
+    686,
+    446
+  ],
+  "run_order": "CPU then board",
+  "generated_token_count": 8,
+  "generated_tokens_equal": 8,
+  "reference_token_ids": [
+    216,
+    33,
+    34,
+    30,
+    37,
+    28794,
+    30,
+    198
+  ],
+  "board_token_ids": [
+    216,
+    33,
+    34,
+    30,
+    37,
+    28794,
+    30,
+    198
+  ],
+  "generated_text": " 12.5 volts.\n",
+  "vocabulary": 49152,
+  "compared_scores": 393216,
+  "exact_scores": 393216,
+  "maximum_absolute_score_error": 0.0,
+  "control_first_prediction_scores_changed": 49152,
+  "bytes_returned": 18432,
+  "byte_mismatches": 0,
+  "embedding_rows": 16,
+  "weight_groups": 288,
+  "ordinary_bytes": 18432,
+  "aligned_payload_bytes": 13832,
+  "descriptor_bytes": 1152,
+  "total_stored_bytes": 14984,
+  "percent_fewer_stored_bytes": 18.70659722222222,
+  "row_roundtrip_median_ms": 30.472850005025975,
+  "row_roundtrip_p95_ms": 30.707299996720394,
+  "ordinary_first_prediction_ms": 13.68049999291543,
+  "ordinary_total_ms": 54.95619999419432,
+  "board_first_prediction_ms": 288.72660000342876,
+  "board_total_ms": 545.545899993158,
+  "scores_ref_sha256": "1411c3257fd9e46616f5f9249149622dcebd07af826045667ccf7c7c689d8536",
+  "scores_board_sha256": "1411c3257fd9e46616f5f9249149622dcebd07af826045667ccf7c7c689d8536",
+  "embedding_source_sha256": "e31d9580d6cb49635a982be1e1f839163f4115798e9de1a9967701aa51af7df3",
+  "embedding_board_sha256": "e31d9580d6cb49635a982be1e1f839163f4115798e9de1a9967701aa51af7df3",
+  "rows": [
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.66160000162199,
+      "byte_mismatches": 0,
+      "token_id": 33
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 868,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.66850001050625,
+      "byte_mismatches": 0,
+      "token_id": 34
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.598199999076314,
+      "byte_mismatches": 0,
+      "token_id": 28794
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.459999994491227,
+      "byte_mismatches": 0,
+      "token_id": 2272
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.28469999844674,
+      "byte_mismatches": 0,
+      "token_id": 216
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.37080001377035,
+      "byte_mismatches": 0,
+      "token_id": 38
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.46020001056604,
+      "byte_mismatches": 0,
+      "token_id": 24368
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.476400002953596,
+      "byte_mismatches": 0,
+      "token_id": 686
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.382500000996515,
+      "byte_mismatches": 0,
+      "token_id": 446
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.704799995874055,
+      "byte_mismatches": 0,
+      "token_id": 216
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.631799992988817,
+      "byte_mismatches": 0,
+      "token_id": 33
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 868,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.469300007098354,
+      "byte_mismatches": 0,
+      "token_id": 34
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.714799999259412,
+      "byte_mismatches": 0,
+      "token_id": 30
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.39119999448303,
+      "byte_mismatches": 0,
+      "token_id": 37
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.438899993896484,
+      "byte_mismatches": 0,
+      "token_id": 28794
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.60850000474602,
+      "byte_mismatches": 0,
+      "token_id": 30
+    }
+  ]
+}

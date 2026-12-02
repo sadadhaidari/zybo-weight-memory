@@ -2,6 +2,25 @@
 
 A language model uses numbers called weights to predict the next piece of text. We changed how the computer stores those numbers. A circuit on a Zybo Z7-20 packs them when they enter memory and restores their original bits when they leave. The PC still runs the model.
 
+## Code
+
+| Folder | Start here |
+| --- | --- |
+| [software](software/) | [Python packs the weights](software/exponent_codec.py). [C++ restores them](software/rqc.cpp). The [runtime patch](software/llama-runtime.patch) connects this code to llama.cpp. |
+| [hardware](hardware/) | The [encoder and decoder](hardware/bf16_codec.sv) connect to the [RAM controller](hardware/top.v). [Build it in Vivado](hardware/README.md) or [simulate it](hardware/sim/run.py). |
+| [experiments](experiments/) | [Sample weights from both models](experiments/physical.py), [run Qwen with the board](experiments/stress_qwen.py), or [read the saved measurements](experiments/records/). |
+| [screenshots](screenshots/) | See the circuit, RAM readback and model outputs from the presentation. |
+
+To check the software from the repository root, run:
+
+```shell
+python -m pip install -r software/requirements.txt
+python software/test_exponent_codec.py
+python experiments/verify_results.py
+```
+
+The first test packs and unpacks weights. The second recalculates the results from saved board measurements. Both run without the FPGA or a model download. Each code folder includes instructions for running the original experiment.
+
 ## Why the weights fit
 
 Each weight uses 16 bits. Eight of those bits hold its exponent, which sets its scale. In one Qwen input-table sample, 262,092 of 262,144 exponents (99.9802%) were between 109 and 123. Subtracting 109 turned them into numbers from 0 to 14. Two of those numbers fit in one byte. Code 15 means the original exponent follows. The sign and fraction stay unchanged. [Python packing code](screenshots/python-pack.png)
@@ -10,7 +29,7 @@ We first packed weights in Python and restored them in C++ on the PC. Then we bu
 
 ## Follow one group
 
-**1. Python makes one byte.** Count weight positions from zero. In group 64, weight 4 has exponent 121, so its code is `121 - 109 = 12` (hex `C`). Weight 20 gives `120 - 109 = 11` (hex `B`). For `j = 4`, the encoder puts 11 in the high four bits and 12 in the low four. The result is `12 | (11 << 4) = 188`, written `0xBC` in hexadecimal. [Original Python source](https://github.com/sadadhaidari/computer-architecture-bf16-compression/blob/c98dbcea1ebec964ee12b9eeebb302346533dff4/exponent_codec.py#L33-L34)
+**1. Python makes one byte.** A group is 32 neighboring weights. Each weight starts at two bytes, so one group starts at 64 bytes. We later wrote this group to slot number 64 on the Zybo. Count weight positions from zero. Weight 4 has exponent 121, so its code is `121 - 109 = 12` (hexadecimal `C`). Weight 20 gives `120 - 109 = 11` (hexadecimal `B`). For `j = 4`, the encoder puts 11 in the high four bits and 12 in the low four. The result is `12 | (11 << 4) = 188`, written `0xBC`. [Python source](software/exponent_codec.py#L34)
 
 ```python
 out[pos + 32 + j] = codes[j] | (codes[j + 16] << 4)
@@ -33,7 +52,7 @@ out[pos + 32 + j] = codes[j] | (codes[j + 16] << 4)
 | [Qwen weight sample on the board](screenshots/qwen-batches.png) | 136,192 bytes | 110,768 bytes |
 | [SmolLM2 weight sample on the board](screenshots/smollm-batches.png) | 139,264 bytes | 113,228 bytes |
 
-The PC figures are medians from three uncapped runs. The board samples used eight evenly spaced groups per eligible weight table. We reused the same bank in batches. Packed totals include padding and lookup entries.
+The PC figures are medians from three uncapped runs. In each eligible table we picked the first and last groups and six groups spread between them. That gave us 8 × 32 = 256 weights per table. We reused the same bank in batches. Packed totals include padding and lookup entries.
 
 Qwen gave the same wrong queue answer both times. All 3,973,120 next-token scores matched. The PC took 1.92 seconds with local weights and 8.05 seconds fetching weights over USB. SmolLM2 continued “January, February, March, April,” with “May, June,” in both runs. [Qwen output](screenshots/qwen-output.png) · [Qwen timing](screenshots/qwen-timing.png) · [SmolLM2 output](screenshots/smollm-output.png)
 

@@ -1,0 +1,7 @@
+{
+  "prompt": "<|im_start|>system\nReturn only the requested uppercase color word.<|im_end|>\n<|im_start|>user\nA warehouse records color changes, oldest to newest. Each later entry replaces the earlier color for that same unit.\n01: A4 = BLUE\n02: K7 = RED\n03: J2 = AMBER\n04: A4 = RED\n05: Z1 = AMBER\n06: K7 = BLUE\n07: J2 = RED\n08: X9 = BLUE\n09: Z1 = BLUE\n10: K7 = AMBER\n11: J2 = BLUE\n12: A4 = BLUE\nWhat is the final color of unit K7? Answer with the color only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "expected": "AMBER",
+  "scoring": "The first alphabetic word after optional leading whitespace must equal AMBER, ignoring case.",
+  "generation": "12 fixed greedy decisions; answer scoring uses the first word",
+  "repeats": 2
+}

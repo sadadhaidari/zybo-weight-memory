@@ -1,0 +1,6 @@
+read_verilog -sv q8_lossless_encoder.sv bitstream_packer.sv q8_lossless_decoder.sv lossless_memory_codec.sv
+hierarchy -check -top lossless_memory_codec
+synth_xilinx -family xc7 -top lossless_memory_codec -noiopad
+check -assert
+tee -o ../build/synthesis-stat.json stat -json -tech xilinx
+write_verilog -noattr ../build/lossless_memory_codec_synth.v

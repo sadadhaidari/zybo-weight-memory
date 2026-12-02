@@ -1,0 +1,89 @@
+{
+  "trials": [
+    {
+      "mode": "packed",
+      "trial": 1,
+      "seconds": 0.0408915,
+      "returned_bytes": 4096,
+      "payload_bytes": 3072,
+      "core_cycles": 1728
+    },
+    {
+      "mode": "raw",
+      "trial": 1,
+      "seconds": 0.0406537,
+      "returned_bytes": 4096,
+      "payload_bytes": 4096,
+      "core_cycles": 2112
+    },
+    {
+      "mode": "raw",
+      "trial": 2,
+      "seconds": 0.040662,
+      "returned_bytes": 4096,
+      "payload_bytes": 4096,
+      "core_cycles": 2112
+    },
+    {
+      "mode": "packed",
+      "trial": 2,
+      "seconds": 0.0406373,
+      "returned_bytes": 4096,
+      "payload_bytes": 3072,
+      "core_cycles": 1728
+    },
+    {
+      "mode": "packed",
+      "trial": 3,
+      "seconds": 0.040706,
+      "returned_bytes": 4096,
+      "payload_bytes": 3072,
+      "core_cycles": 1728
+    },
+    {
+      "mode": "raw",
+      "trial": 3,
+      "seconds": 0.0409407,
+      "returned_bytes": 4096,
+      "payload_bytes": 4096,
+      "core_cycles": 2112
+    },
+    {
+      "mode": "raw",
+      "trial": 4,
+      "seconds": 0.0407485,
+      "returned_bytes": 4096,
+      "payload_bytes": 4096,
+      "core_cycles": 2112
+    },
+    {
+      "mode": "packed",
+      "trial": 4,
+      "seconds": 0.0403951,
+      "returned_bytes": 4096,
+      "payload_bytes": 3072,
+      "core_cycles": 1728
+    },
+    {
+      "mode": "packed",
+      "trial": 5,
+      "seconds": 0.0406792,
+      "returned_bytes": 4096,
+      "payload_bytes": 3072,
+      "core_cycles": 1728
+    },
+    {
+      "mode": "raw",
+      "trial": 5,
+      "seconds": 0.0405151,
+      "returned_bytes": 4096,
+      "payload_bytes": 4096,
+      "core_cycles": 2112
+    }
+  ],
+  "median_seconds": {
+    "packed": 0.0406792,
+    "raw": 0.040662
+  },
+  "scope": "64 addressed reads back to Python with output and cycle counters. Loading and comparison are outside the interval. Five interleaved pairs."
+}

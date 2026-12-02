@@ -1,0 +1,4 @@
+vivado_project/
+sim/*.vvp
+sim/synthesized.v
+sim/synthesis-stat.json

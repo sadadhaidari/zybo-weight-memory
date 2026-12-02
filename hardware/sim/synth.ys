@@ -1,0 +1,6 @@
+read_verilog -sv ../bf16_codec.sv
+hierarchy -top bf16_codec_pair
+synth_xilinx -family xc7 -top bf16_codec_pair -noiopad
+check -assert
+tee -o synthesis-stat.json stat -json
+write_verilog synthesized.v

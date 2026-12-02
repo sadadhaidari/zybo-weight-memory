@@ -1,0 +1,14 @@
+models/
+results/
+runtime_test/source/
+runtime_test/toolchain/
+runtime_test/llama-source.zip
+runtime_test/w64devkit.7z.exe
+runtime_test/weights.rqr
+runtime_test/*-result.json
+runtime_test/archive_manifest.json
+runtime_test/manifest.json
+runtime_test/comparison.json
+runtime_test/native-byte-validation.json
+proposal/research_model/
+diagnostics/figures/

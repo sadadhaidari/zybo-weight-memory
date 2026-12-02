@@ -1,0 +1,77 @@
+{
+  "checkpoint": "HuggingFaceTB/SmolLM2-135M",
+  "official_revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "settings": "Native llama.cpp commit 391fac164 with project row loader, CPU only, 2 threads, context 512, batch 32, greedy argmax. Modes run in separate processes.",
+  "gguf_sha256": "debc1034b5dcca6c57471c12303cc5a8b99d50cd86d237d1e41ba99c910e8084",
+  "runtime_sha256": {
+    "ggml-base.dll": "5a59438cb95514c76238dcaf73885a2a62a4dedfbd2465f1b373c00f79b0e8ff",
+    "ggml-cpu.dll": "b6933508e7ba932b39e88796c8b21a7efb4f67713124db0267ed3afca4401233",
+    "ggml.dll": "ae0f920d01e4b3cac22339e93bb5f500bed8f0db6b6f84c59a015c78459fb41f",
+    "libllama.dll": "a561e9d563465b974ee691e948ba59d45ae4acc3de277d8be653f6e8d267894a"
+  },
+  "raw_gguf_tensor_bytes": 269100288,
+  "packed_payload_and_row_index_bytes": 203129000,
+  "tensor_byte_reduction_percent": 24.515502562375556,
+  "packed_allocations_bytes_from_runtime": 203150760,
+  "native_byte_verification": {
+    "pass": true,
+    "tensors": 272,
+    "restored_bytes": 269100288,
+    "checked_rows": 204672
+  },
+  "independent_uncapped_pairs": [
+    {
+      "reference": "raw",
+      "comparison": "packed",
+      "bit_identical_finite_float32_scores": 884736,
+      "score_vectors_including_final": 18,
+      "generated_tokens": 16,
+      "packed_rows_decoded_live_during_inference": 3684560
+    },
+    {
+      "reference": "months-raw",
+      "comparison": "months-compressed",
+      "bit_identical_finite_float32_scores": 245760,
+      "score_vectors_including_final": 5,
+      "generated_tokens": 4,
+      "packed_rows_decoded_live_during_inference": 1023552
+    }
+  ],
+  "combined_generated_tokens_identical": 20,
+  "combined_bit_identical_float32_scores": 1130496,
+  "prompt_set_for_speed_and_memory": [
+    "The capital of France is",
+    "12 volts / 6 ohms ="
+  ],
+  "raw_vs_packed": {
+    "resident_working_set_ready_bytes": [
+      345931776,
+      280170496
+    ],
+    "peak_resident_working_set_bytes": [
+      350453760,
+      284807168
+    ],
+    "peak_private_commit_bytes": [
+      1160699904,
+      1094971392
+    ],
+    "decode_tokens_per_second_single_uncapped_run": [
+      174.68736418286466,
+      99.09403281695248
+    ]
+  },
+  "calibrated_windows_process_private_commit_cap_bytes": 1130000000,
+  "cap_basis": "Selected after measuring the raw and packed uncapped private commit on these two prompts. This is a limit on one Windows process.",
+  "cap_raw_exit": 3,
+  "cap_raw_last_error": "GGML_ASSERT(ctx->mem_buffer != NULL) failed during graph memory reservation, before the first generated token.",
+  "cap_packed_exit": 0,
+  "cap_packed_vs_uncapped_reference": {
+    "reference": "raw",
+    "comparison": "cap-compressed",
+    "bit_identical_finite_float32_scores": 884736,
+    "score_vectors_including_final": 18,
+    "generated_tokens": 16,
+    "packed_rows_decoded_live_during_inference": 3684560
+  }
+}

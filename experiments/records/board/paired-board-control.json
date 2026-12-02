@@ -1,0 +1,18 @@
+{
+  "input": "efbc50bc673c623adc3ce63b35bb2abcb3bc56bcb23c80bc07bbbbbcb4bba23d8bbc613c0fbcbebc79bcefb9b63ccb3c363c68b7203ca63cabbbc83ca2bb18bb",
+  "packed_slot": 64,
+  "packed_base": 109,
+  "packed_words": 12,
+  "packed_read_cycles": 27,
+  "raw_base": 241,
+  "raw_slot": 65,
+  "raw_start": 780,
+  "raw_end": 795,
+  "raw_descriptor": "03E3030C",
+  "raw_words": 16,
+  "raw_write_cycles": 18,
+  "raw_read_cycles": 33,
+  "raw_ram_data": "efbc50bc673c623adc3ce63b35bb2abcb3bc56bcb23c80bc07bbbbbcb4bba23d8bbc613c0fbcbebc79bcefb9b63ccb3c363c68b7203ca63cabbbc83ca2bb18bb",
+  "raw_returned": "efbc50bc673c623adc3ce63b35bb2abcb3bc56bcb23c80bc07bbbbbcb4bba23d8bbc613c0fbcbebc79bcefb9b63ccb3c363c68b7203ca63cabbbc83ca2bb18bb",
+  "identical_input_and_readback": true
+}

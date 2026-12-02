@@ -1,0 +1,170 @@
+{
+  "name": "capital",
+  "prompt": "The capital of France is",
+  "input_tokens": 5,
+  "input_token_ids": [
+    504,
+    3575,
+    282,
+    4649,
+    314
+  ],
+  "run_order": "CPU then board",
+  "generated_token_count": 8,
+  "generated_tokens_equal": 8,
+  "reference_token_ids": [
+    260,
+    3575,
+    282,
+    260,
+    1798,
+    30,
+    198,
+    198
+  ],
+  "board_token_ids": [
+    260,
+    3575,
+    282,
+    260,
+    1798,
+    30,
+    198,
+    198
+  ],
+  "generated_text": " the capital of the country.\n\n",
+  "vocabulary": 49152,
+  "compared_scores": 393216,
+  "exact_scores": 393216,
+  "maximum_absolute_score_error": 0.0,
+  "control_first_prediction_scores_changed": 49152,
+  "bytes_returned": 13824,
+  "byte_mismatches": 0,
+  "embedding_rows": 12,
+  "weight_groups": 216,
+  "ordinary_bytes": 13824,
+  "aligned_payload_bytes": 10380,
+  "descriptor_bytes": 864,
+  "total_stored_bytes": 11244,
+  "percent_fewer_stored_bytes": 18.663194444444443,
+  "row_roundtrip_median_ms": 30.65660000720527,
+  "row_roundtrip_p95_ms": 30.894979998265626,
+  "ordinary_first_prediction_ms": 46.60400000284426,
+  "ordinary_total_ms": 89.45250000397209,
+  "board_first_prediction_ms": 165.50269999424927,
+  "board_total_ms": 423.6772000003839,
+  "scores_ref_sha256": "9fd134024251ae103c966939c61ab08fdd9afcba777661d62b3f920b4c26c95f",
+  "scores_board_sha256": "9fd134024251ae103c966939c61ab08fdd9afcba777661d62b3f920b4c26c95f",
+  "embedding_source_sha256": "b2d226f0b4a3343284fd03e245a7b3aabedd3c17fecd924c0f3e1cf3bbb70ec2",
+  "embedding_board_sha256": "b2d226f0b4a3343284fd03e245a7b3aabedd3c17fecd924c0f3e1cf3bbb70ec2",
+  "rows": [
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 31.002999996417202,
+      "byte_mismatches": 0,
+      "token_id": 504
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.631400004494935,
+      "byte_mismatches": 0,
+      "token_id": 3575
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 868,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.75610000814777,
+      "byte_mismatches": 0,
+      "token_id": 282
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.758399996557273,
+      "byte_mismatches": 0,
+      "token_id": 4649
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 868,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.60100000584498,
+      "byte_mismatches": 0,
+      "token_id": 314
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.806599999777973,
+      "byte_mismatches": 0,
+      "token_id": 260
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.681800009915605,
+      "byte_mismatches": 0,
+      "token_id": 3575
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 868,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.780900007812306,
+      "byte_mismatches": 0,
+      "token_id": 282
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.596099997637793,
+      "byte_mismatches": 0,
+      "token_id": 260
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.44269999372773,
+      "byte_mismatches": 0,
+      "token_id": 1798
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.53649999492336,
+      "byte_mismatches": 0,
+      "token_id": 30
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.505800008540973,
+      "byte_mismatches": 0,
+      "token_id": 198
+    }
+  ]
+}

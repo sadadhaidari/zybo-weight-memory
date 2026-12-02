@@ -1,0 +1,52 @@
+{
+  "unique_rows": 24,
+  "repeats": 3,
+  "seed": 6005,
+  "selected_token_ids": [
+    777,
+    1970,
+    6951,
+    10166,
+    1208,
+    37885,
+    799,
+    16218,
+    4274,
+    19182,
+    5601,
+    198,
+    248046,
+    1070,
+    1754,
+    32159,
+    1637,
+    878,
+    7124,
+    262,
+    1973,
+    15,
+    78,
+    7189
+  ],
+  "measure": "wall time to reset bank, write, read and return one 4096-byte row using USB/JTAG; excludes descriptor probe after measurement",
+  "by_mode": {
+    "ordinary": {
+      "observations": 72,
+      "median_ms": 77.19399999768939,
+      "p95_ms": 78.83829500424326,
+      "aligned_payload_bytes": 294912,
+      "directory_bytes": 18432,
+      "byte_mismatches": 0,
+      "stored_ordinary_groups": 4608
+    },
+    "packed": {
+      "observations": 72,
+      "median_ms": 77.31649999914225,
+      "p95_ms": 78.80185999893001,
+      "aligned_payload_bytes": 221340,
+      "directory_bytes": 18432,
+      "byte_mismatches": 0,
+      "stored_ordinary_groups": 0
+    }
+  }
+}

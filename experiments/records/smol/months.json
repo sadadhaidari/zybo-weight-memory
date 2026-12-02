@@ -1,0 +1,156 @@
+{
+  "name": "months",
+  "prompt": "January, February, March, April,",
+  "input_tokens": 8,
+  "input_token_ids": [
+    19306,
+    28,
+    5096,
+    28,
+    3903,
+    28,
+    4124,
+    28
+  ],
+  "run_order": "CPU then board",
+  "generated_token_count": 4,
+  "generated_tokens_equal": 4,
+  "reference_token_ids": [
+    2405,
+    28,
+    4019,
+    28
+  ],
+  "board_token_ids": [
+    2405,
+    28,
+    4019,
+    28
+  ],
+  "generated_text": " May, June,",
+  "vocabulary": 49152,
+  "compared_scores": 196608,
+  "exact_scores": 196608,
+  "maximum_absolute_score_error": 0.0,
+  "control_first_prediction_scores_changed": 49152,
+  "bytes_returned": 12672,
+  "byte_mismatches": 0,
+  "embedding_rows": 11,
+  "weight_groups": 198,
+  "ordinary_bytes": 12672,
+  "aligned_payload_bytes": 9504,
+  "descriptor_bytes": 792,
+  "total_stored_bytes": 10296,
+  "percent_fewer_stored_bytes": 18.75,
+  "row_roundtrip_median_ms": 30.469599994830787,
+  "row_roundtrip_p95_ms": 30.6387500022538,
+  "ordinary_first_prediction_ms": 12.572499996167608,
+  "ordinary_total_ms": 30.68199999688659,
+  "board_first_prediction_ms": 256.7451000068104,
+  "board_total_ms": 366.7130000103498,
+  "scores_ref_sha256": "eb21238c2f96b306d278a438c79ff2ed82d5307cc86bb88035ace1f831775633",
+  "scores_board_sha256": "eb21238c2f96b306d278a438c79ff2ed82d5307cc86bb88035ace1f831775633",
+  "embedding_source_sha256": "b8f8b7b0fbcfbb6606586449af9ab226ab6bf5799fcf12c097f2a87664fb427a",
+  "embedding_board_sha256": "b8f8b7b0fbcfbb6606586449af9ab226ab6bf5799fcf12c097f2a87664fb427a",
+  "rows": [
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.682700002216734,
+      "byte_mismatches": 0,
+      "token_id": 19306
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.549699993571267,
+      "byte_mismatches": 0,
+      "token_id": 28
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.235400001402013,
+      "byte_mismatches": 0,
+      "token_id": 5096
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.275900004198775,
+      "byte_mismatches": 0,
+      "token_id": 28
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.343599995831028,
+      "byte_mismatches": 0,
+      "token_id": 3903
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.451299986452796,
+      "byte_mismatches": 0,
+      "token_id": 28
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.558500002371147,
+      "byte_mismatches": 0,
+      "token_id": 4124
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.194299994036555,
+      "byte_mismatches": 0,
+      "token_id": 28
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.53979999094736,
+      "byte_mismatches": 0,
+      "token_id": 2405
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.469599994830787,
+      "byte_mismatches": 0,
+      "token_id": 28
+    },
+    {
+      "frames": 18,
+      "raw_bytes": 1152,
+      "payload_word_bytes": 864,
+      "descriptor_bytes": 72,
+      "write_read_ms": 30.594800002290867,
+      "byte_mismatches": 0,
+      "token_id": 4019
+    }
+  ]
+}

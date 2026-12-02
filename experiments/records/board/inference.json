@@ -1,0 +1,188 @@
+[
+  {
+    "prompt": "The capital of France is",
+    "token_ids": [
+      760,
+      6511,
+      314,
+      9338,
+      369
+    ],
+    "scores": 1241600,
+    "exact": 1241600,
+    "control_changed": 248320,
+    "ref_sha256": "8b234bf265b116df70cd2bbf16169481cf4c6633fe561736a4617ea76d5bf680",
+    "observed_sha256": "8b234bf265b116df70cd2bbf16169481cf4c6633fe561736a4617ea76d5bf680",
+    "generated_tokens": [
+      11751,
+      13,
+      198,
+      32
+    ],
+    "generated_text": " Paris.\nA",
+    "maximum_absolute_difference": 0.0,
+    "board_rows": [
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3076,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3076,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3072,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3072,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3072,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3076,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3072,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3072,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3076,
+        "descriptor_bytes": 256
+      }
+    ]
+  },
+  {
+    "prompt": "12 volts / 6 ohms =",
+    "token_ids": [
+      16,
+      17,
+      83097,
+      593,
+      220,
+      21,
+      13616,
+      977,
+      283
+    ],
+    "scores": 1241600,
+    "exact": 1241600,
+    "control_changed": 248320,
+    "ref_sha256": "fa3bf15a2c14d506232daada65a061be6a71b31ba54f572a1e037b0ff7394044",
+    "observed_sha256": "fa3bf15a2c14d506232daada65a061be6a71b31ba54f572a1e037b0ff7394044",
+    "generated_tokens": [
+      220,
+      17,
+      77206,
+      198
+    ],
+    "generated_text": " 2 amps\n",
+    "maximum_absolute_difference": 0.0,
+    "board_rows": [
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3076,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3072,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3080,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3072,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3088,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3076,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3080,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3076,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3084,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3088,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3072,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3080,
+        "descriptor_bytes": 256
+      },
+      {
+        "frames": 64,
+        "raw_bytes": 4096,
+        "payload_word_bytes": 3072,
+        "descriptor_bytes": 256
+      }
+    ]
+  }
+]

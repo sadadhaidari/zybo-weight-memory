@@ -1,0 +1,33 @@
+{
+  "model": "qwen3.5-2b-bf16.gguf",
+  "tensor": "token_embd.weight",
+  "exponent_base": 109,
+  "cpu_threads": 12,
+  "gpu_layers": 0,
+  "context": 512,
+  "batch": 32,
+  "ubatch": 32,
+  "greedy": true,
+  "early_stopping": false,
+  "evaluated_rows": "every prompt row and each fed-back generated token; final prediction is not fed back",
+  "storage": "sum over repeated row transfers; each 4096-byte bank is reused",
+  "timing": "wall clock after model load; ordinary before board per prompt; no output display or negative-control time included",
+  "row_timing": "one whole USB/JTAG reset, write and read of 4096 embedding bytes; one observation per visited token position",
+  "workload": [
+    {
+      "name": "queue",
+      "input_tokens": 71,
+      "outputs": 16
+    },
+    {
+      "name": "code",
+      "input_tokens": 113,
+      "outputs": 20
+    },
+    {
+      "name": "long_ledger",
+      "input_tokens": 475,
+      "outputs": 24
+    }
+  ]
+}

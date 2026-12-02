@@ -1,0 +1,22 @@
+{
+  "package-name"                   : "openxc7-toolchain",
+  "description"                    : "openXC7 toolchain for Xilinx 7-series FPGAs: nextpnr-xilinx, prjxray, fasm and the chipdb",
+  "release-tag"                    : "2026-11-19",
+  "yosys-release-tag"              : "2026-11-04",
+  "nextpnr-xilinx-revision"        : "42d06c5ff00aa04fd06f414b8e0e1ef3673c3a33",
+  "prjxray-db-revision"            : "0c3504f26f5cf77b6a7605c7bc83ebe1ac67b26f",
+  "prjxray-revision"               : "db4f31e99c624e1eee8603701db27040f5273b4d",
+  "fasm-revision"                  : "2f57ccb1727a120e8cacbb95c578f3c71bdcc95a",
+  "eigen-version"                  : "3.4.0",
+  "chipdb-source"                  : "generated",
+  "use-cached-chipdb"              : "false",
+  "chipdb-id"                      : "08fdf1d9242afcbe",
+  "build-repo"                     : "cavearr/toolchain-openxc7-releases",
+  "build-workflow"                 : "build-pre-release",
+  "workflow-run-id"                : "44611360894",
+  "workflow-run-number"            : "97",
+  "build-time"                     : "2026-11-19 21:22:06 UTC",
+  "commit"                         : "060cd334deb629f82168ece6f8cc190d7980ac55",
+  "target-platform"                : "windows-amd64",
+  "file-name"                      : "openxc7-toolchain-windows-amd64-20261119.tgz"
+}

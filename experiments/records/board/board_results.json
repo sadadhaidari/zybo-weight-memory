@@ -1,0 +1,93 @@
+{
+  "frames": 5201,
+  "mismatches": 0,
+  "groups": {
+    "all_patterns": {
+      "frames": 2048,
+      "source_bytes": 131072,
+      "payload": 98304,
+      "aligned": 98304,
+      "directory": 8192,
+      "raw_frames": 0,
+      "encode_cycles": [
+        14
+      ],
+      "decode_cycles": [
+        27
+      ]
+    },
+    "escape_sweep": {
+      "frames": 33,
+      "source_bytes": 2112,
+      "payload": 1976,
+      "aligned": 2000,
+      "directory": 132,
+      "raw_frames": 17,
+      "encode_cycles": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "decode_cycles": [
+        27,
+        29,
+        31,
+        33,
+        35
+      ]
+    },
+    "random": {
+      "frames": 128,
+      "source_bytes": 8192,
+      "payload": 8192,
+      "aligned": 8192,
+      "directory": 512,
+      "raw_frames": 128,
+      "encode_cycles": [
+        18
+      ],
+      "decode_cycles": [
+        33
+      ]
+    },
+    "model": {
+      "frames": 1496,
+      "source_bytes": 95744,
+      "payload": 71822,
+      "aligned": 71864,
+      "directory": 5984,
+      "raw_frames": 0,
+      "encode_cycles": [
+        14,
+        15
+      ],
+      "decode_cycles": [
+        27,
+        29
+      ]
+    },
+    "model_raw_control": {
+      "frames": 1496,
+      "source_bytes": 95744,
+      "payload": 95744,
+      "aligned": 95744,
+      "directory": 5984,
+      "raw_frames": 1496,
+      "encode_cycles": [
+        18
+      ],
+      "decode_cycles": [
+        33
+      ]
+    }
+  },
+  "capacity_bytes": 4096,
+  "source_sha256": "962bbbfd0e20a695c2cadbb74ee22f92b9192d06bbe3a01bd44adf03ba7a6ca1",
+  "bit_sha256": "1457de57c6b4a8f2b08c39c46e10c6cdb28bc89ed441e94ee7bf7abe7181a8e4",
+  "packed_capacity_frames": 85,
+  "packed_capacity_payload": 4080,
+  "raw_capacity_frames": 64,
+  "guard_checks": "partial-tail overflow, recovery, packed and raw full bank, invalid slot, invalid payload address, invalid base, empty bank and reset"
+}

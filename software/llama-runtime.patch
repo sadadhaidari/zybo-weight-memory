@@ -1,0 +1,176 @@
+--- a/ggml/src/CMakeLists.txt
++++ b/ggml/src/CMakeLists.txt
+@@ -198,6 +198,7 @@
+             ../include/gguf.h
+             ggml.c
+             ggml.cpp
++            rqc.cpp
+             ggml-alloc.c
+             ggml-backend.cpp
+             ggml-backend-meta.cpp
+@@ -632,3 +633,5 @@
+         target_compile_definitions(${target} PUBLIC  GGML_SHARED)
+     endforeach()
+ endif()
++
++set_source_files_properties(rqc.cpp PROPERTIES COMPILE_OPTIONS "-mavx2")
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -6,6 +6,7 @@
+ #include "traits.h"
+ #include "iqp.h"
+ #include "ggml-cpu-impl.h"
++#include "rqc.h"
+ #include "ggml-impl.h"
+ #include "quants.h"
+ #include "ggml-threading.h"
+@@ -1179,6 +1180,7 @@
+ 
+     const bool src1_cont = ggml_is_contiguous(src1);
+ 
++    const bool src0_is_rqc = ggml_rqc_is(src0);
+     ggml_vec_dot_t const vec_dot      = type_traits_cpu[type].vec_dot;
+     enum ggml_type const vec_dot_type = type_traits_cpu[type].vec_dot_type;
+ 
+@@ -1224,7 +1226,7 @@
+                 const int64_t i2 = i12;
+                 const int64_t i3 = i13;
+ 
+-                const char * src0_row = (const char*)src0->data + (0 + i02 * nb02 + i03 * nb03);
++                const char * src0_row = src0_is_rqc ? NULL : (const char*)src0->data + (i02 * nb02 + i03 * nb03);
+ 
+                 // desc: when src1 is not a contiguous memory block we have to calculate the offset using the strides
+                 //       if it is, then we have either copied the data to params->wdata and made it contiguous or we are using
+@@ -1241,7 +1243,14 @@
+                 //}
+ 
+                 for (int64_t ir0 = iir0; ir0 < iir0 + blck_0 && ir0 < ir0_end; ir0 += num_rows_per_vec_dot) {
+-                    vec_dot(ne00, &tmp[ir0 - iir0], (num_rows_per_vec_dot > 1 ? 16 : 0), src0_row + ir0 * nb01, (num_rows_per_vec_dot > 1 ? nb01 : 0), src1_col, (num_rows_per_vec_dot > 1 ? src1_col_stride : 0), num_rows_per_vec_dot);
++                    const void * weight_row;
++                    if (src0_is_rqc) {
++                        GGML_ASSERT(num_rows_per_vec_dot == 1);
++                        weight_row = ggml_rqc_row(src0, ir0 + i02*ne01 + i03*ne01*ne02);
++                    } else {
++                        weight_row = src0_row + ir0 * nb01;
++                    }
++                    vec_dot(ne00, &tmp[ir0 - iir0], (num_rows_per_vec_dot > 1 ? 16 : 0), weight_row, (num_rows_per_vec_dot > 1 ? nb01 : 0), src1_col, (num_rows_per_vec_dot > 1 ? src1_col_stride : 0), num_rows_per_vec_dot);
+                 }
+ 
+                 for (int cn = 0; cn < num_rows_per_vec_dot; ++cn) {
+--- a/ggml/src/ggml-cpu/ops.cpp
++++ b/ggml/src/ggml-cpu/ops.cpp
+@@ -1,4 +1,5 @@
+ #include "ops.h"
++#include "rqc.h"
+ 
+ #include "ggml-cpu.h"
+ #include "ggml-impl.h"
+@@ -5015,7 +5016,7 @@
+         GGML_ASSERT(i01 >= 0 && i01 < ne01);
+ 
+         dequantize_row_q(
+-                (const void *) ((char *) src0->data + i01*nb01 + i11*nb02 + i12*nb03),
++                ggml_rqc_row(src0, i01 + i11*ne01 + i12*ne01*ne02),
+                      (float *) ((char *)  dst->data + i10*nb1  + i11*nb2  + i12*nb3), nc);
+     }
+ }
+@@ -5097,7 +5098,7 @@
+         GGML_ASSERT(i01 >= 0 && i01 < ne01);
+ 
+         ggml_cpu_bf16_to_fp32(
+-            (const ggml_bf16_t *) ((char *) src0->data + i01*nb01 + i11*nb02 + i12*nb03),
++            (const ggml_bf16_t *) ggml_rqc_row(src0, i01 + i11*ne01 + i12*ne01*ne02),
+                         (float *) ((char *)  dst->data + i10*nb1  + i11*nb2  + i12*nb3), nc);
+     }
+ }
+@@ -7180,7 +7181,7 @@
+ 
+         GGML_ASSERT(gemm_output + patch_n * c_out <= (float*)tmp + params->wsize);
+ 
+-        // GEMM: patches[patch_n, knl_n] × kernel[knl_n, c_out] = output[patch_n, c_out]
++        // GEMM: patches[patch_n, knl_n] Ã— kernel[knl_n, c_out] = output[patch_n, c_out]
+         ggml_call_mul_mat(kernel_type, params, patch_n, c_out, knl_n, tmp, knl_data, gemm_output);
+ 
+         ggml_barrier(params->threadpool);
+@@ -8952,12 +8953,12 @@
+         }
+ 
+         // Per-thread scratch layout:
+-        // Q_q:    Q_TILE_SZ * DK (converted Q tile — F32 for GEMM, KV type for scalar)
++        // Q_q:    Q_TILE_SZ * DK (converted Q tile â€” F32 for GEMM, KV type for scalar)
+         // KQ:     Q_TILE_SZ * KV_TILE_SZ (attention scores in float)
+         // mask:   Q_TILE_SZ * KV_TILE_SZ (mask in float)
+         // VKQ32:  Q_TILE_SZ * DV (FP32 output accumulator)
+         // V32:    KV_TILE_SZ * DV (F32 buffer for V tile)
+-        // K_f32:  KV_TILE_SZ * DK (F32 buffer for K tile — GEMM path)
++        // K_f32:  KV_TILE_SZ * DK (F32 buffer for K tile â€” GEMM path)
+         float * base  = (float *) params->wdata + ith*(Q_TILE_SZ*DK + 2*Q_TILE_SZ*KV_TILE_SZ + Q_TILE_SZ*DV + KV_TILE_SZ*DV + KV_TILE_SZ*DK + CACHE_LINE_SIZE_F32);
+ 
+         void  * Q_q    = base;
+@@ -10842,7 +10843,7 @@
+     const int nth = params->nth;
+ 
+     const int64_t k = ne10;   // number of RHS columns
+-    const int64_t n = ne11;   // A is n×n
++    const int64_t n = ne11;   // A is nÃ—n
+     const int64_t nr = ne02 * ne03 * k; // we're parallelizing on columns here, so seq x token x column will be the unit
+ 
+     // chunks per thread
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -1,4 +1,5 @@
+ llama_add_compile_flags()
++include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../ggml/src)
+ 
+ #
+ # libraries
+--- a/src/llama-model.cpp
++++ b/src/llama-model.cpp
+@@ -1,4 +1,5 @@
+ #include "llama-model.h"
++#include "rqc.h"
+ 
+ #include "llama-arch.h"
+ #include "llama-ext.h"
+@@ -1193,6 +1194,7 @@
+ }
+ 
+ llama_model::~llama_model() {
++    for (auto & entry : tensors_by_name) ggml_rqc_free(entry.second);
+     for (auto * lora : loras) {
+         delete lora;
+     }
+--- a/src/llama.cpp
++++ b/src/llama.cpp
+@@ -1,4 +1,5 @@
+ #include "llama.h"
++#include "rqc.h"
+ 
+ #include "llama-impl.h"
+ #include "llama-version.h"
+@@ -618,3 +619,25 @@
+     return s.c_str();
+ }
+ 
++
++// Research API: populate a metadata-only CPU model, then enable real state buffers.
++extern "C" LLAMA_API int llama_rqc_load_file(llama_model * model, const char * path) {
++    if (!model->hparams.no_alloc) return -1;
++    FILE * f=fopen(path,"rb");if(!f)return -2;
++    std::vector<ggml_tensor *> loaded;
++    auto fail=[&](int code){for(auto *t:loaded)ggml_rqc_free(t);fclose(f);return code;};
++    char magic[8];uint32_t count=0;
++    if(fread(magic,1,8,f)!=8 || memcmp(magic,"RQROW001",8) || fread(&count,4,1,f)!=1) return fail(-3);
++    if(count!=model->tensors_by_name.size())return fail(-8);
++    for(uint32_t i=0;i<count;++i) {
++        uint32_t len=0;if(fread(&len,4,1,f)!=1 || !len || len>1024)return fail(-4);
++        std::string name(len,'\0');if(fread(name.data(),1,len,f)!=len || name.find('\0')!=std::string::npos)return fail(-5);
++        ggml_tensor * t=const_cast<ggml_tensor *>(model->get_tensor(name.c_str()));
++        if(!t)return fail(-7);
++        for(auto *previous:loaded)if(previous==t)return fail(-9);
++        if(ggml_rqc_load(t,f))return fail(-6);
++        loaded.push_back(t);
++    }
++    if(fgetc(f)!=EOF || ferror(f))return fail(-10);
++    fclose(f);model->hparams.no_alloc=false;return 0;
++}
