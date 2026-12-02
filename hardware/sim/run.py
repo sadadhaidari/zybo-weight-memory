@@ -1,6 +1,7 @@
 """Run the codec and RAM controller tests with Icarus Verilog."""
 import argparse
 import gzip
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -15,11 +16,23 @@ def main():
     sim = Path(__file__).resolve().parent
     hardware = sim.parent
     compiler = ["iverilog", "-g2012"]
-    if args.ivl_dir:
-        compiler += ["-B", str(Path(args.ivl_dir).absolute())]
-
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
+        backend = Path(args.ivl_dir).resolve() if args.ivl_dir else None
+        if os.name == "nt" and backend is None:
+            executable = shutil.which("iverilog")
+            if executable:
+                candidate = Path(executable).parent.parent / "lib" / "ivl"
+                if candidate.is_dir():
+                    backend = candidate
+        if backend:
+            if os.name == "nt" and " " in str(backend):
+                # Some Windows builds launch ivlpp with an unquoted path.
+                # A relative backend inside our temporary directory avoids that shell bug.
+                shutil.copytree(backend, folder / "ivl")
+                compiler += ["-B", "ivl"]
+            else:
+                compiler += ["-B", str(backend)]
         if args.early:
             source_dir = hardware / "early"
             vector_dir = folder / "results"
